@@ -67,5 +67,13 @@ sudo ln -sf $last_ndk /opt/android/ndk
 cmake -DCMAKE_TOOLCHAIN_FILE=cmake/$OCPN_TARGET-toolchain.cmake ..
 make VERBOSE=1
 
+# Android only finds libraries bundled with OpenCPN or the system, anything else
+# makes OpenCPN refuse the plugin.
+if readelf -d app/*/lib/opencpn/*.so | grep NEEDED \
+    | grep -vE '\[lib(gorp|Qt5[A-Za-z]+|GLESv2|EGL|m|dl|c)\.so\]'; then
+    echo "Plugin depends on libraries not available on Android, see above"
+    exit 1
+fi
+
 if [ -d /ci-source ]; then sudo chown --reference=/ci-source -R . ../cache; fi
 sudo chmod --reference=.. .

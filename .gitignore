@@ -1,5 +1,7 @@
 src/version.h
 build
+build-android-*
+cache
 .DS_Store
 .idea
 cmake-build*
