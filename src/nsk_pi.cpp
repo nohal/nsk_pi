@@ -163,7 +163,9 @@ void nsk_pi::ShowPreferencesDialog(wxWindow* parent)
 void nsk_pi::SetColorScheme(PI_ColorScheme cs)
 {
     m_color_scheme = cs;
-    // TODO, for now we have no windows
+#ifdef __ANDROID__
+    m_webconfig.SetColorScheme(cs);
+#endif
 }
 
 void nsk_pi::LoadConfig()

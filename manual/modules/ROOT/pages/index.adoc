@@ -34,7 +34,7 @@ image::preferences.png[Preferences dialog]
 3. NMEA 0183 sentences present in the feed, known to the MarNav library, but not yet implemented by the NSK plugin
 4. If you click the `OK` button, the settings for the sentences are persisted. On `Cancel` the configuration is reverted to it's previous state.
 
-On Android, the `Preferences` button opens a page designed for touch screens with the same information. The statistics show the state at the time the page was opened. Tap `Save` to apply the changes. The Back button of Android returns to OpenCPN and also saves the changes, tap `Discard` first if you do not want them.
+On Android, the `Preferences` button opens a page designed for touch screens with the same information. The page follows the day, dusk or night color scheme of OpenCPN. The statistics show the state at the time the page was opened. Tap `Save` to apply the changes. The Back button of Android returns to OpenCPN and also saves the changes, tap `Discard` first if you do not want them.
 
 === Extending the plugin
 
