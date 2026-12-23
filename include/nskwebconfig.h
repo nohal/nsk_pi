@@ -14,7 +14,7 @@
 PLUGIN_BEGIN_NAMESPACE
 
 /// Describe the statistics and settings for the touch friendly configuration
-/// page, see opencpn-libs/webconfig/README.md
+/// page, see opencpn-libs/webui/README.md
 ///
 /// \param nsk The converter
 /// \return JSON text with the form

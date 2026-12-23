@@ -32,7 +32,7 @@
 #include "ocpn_plugin.h"
 #include "pi_common.h"
 #ifdef __ANDROID__
-#include "webconfig.h"
+#include "webui.h"
 #endif
 
 #include <memory>
@@ -59,7 +59,7 @@ private:
     NSK m_nsk;
 #ifdef __ANDROID__
     /// Touch friendly configuration page
-    webconfig::WebConfig m_webconfig;
+    webui::Page m_webconfig;
 #endif
     std::vector<std::shared_ptr<ObservableListener>> m_listeners;
 
