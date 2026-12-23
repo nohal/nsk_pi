@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: opencpn\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-21 07:47-0300\n"
+"PO-Revision-Date: 2026-10-18 19:22\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Crowdin-Project: opencpn\n"
+"X-Crowdin-Project-ID: 49843\n"
+"X-Crowdin-Language: de\n"
+"X-Crowdin-File: /plugins/nsk_pi/po/NSK_pi.pot\n"
+"X-Crowdin-File-ID: 417\n"
+
+#: src/nsk_pi.cpp:119
+msgid "NSK"
+msgstr "NSK"
+
+#: src/nsk_pi.cpp:123
+msgid "NMEA 0183 to SignalK converter PlugIn for OpenCPN"
+msgstr "NMEA 0183 to SignalK Konverter PlugIn für OpenCPN"
+
+#: src/nsk_pi.cpp:128
+msgid "Simple converter of NMEA 0183 messages to SignalK deltas.\n"
+msgstr "Einfacher Konverter von NMEA 0183 Nachrichten in SignalK Deltas.\n"
+
+#: src/nskgui.cpp:22
+#, c-format
+msgid "Input data rate: %d sentences/s, output data rate: %d deltas/s"
+msgstr "Datenrate Eingang: %d Sätze/s, Datenrate Ausgang: %d deltas/s"
+
+#: src/nskgui.cpp:28
+#, c-format
+msgid "Input total: %d, Deltas total: %d"
+msgstr "Eingabe insgesamt: %d, Deltas insgesamt: %d"
+
+#: src/nskgui.cpp:38
+msgid "Known (uncheck to ignore)"
+msgstr "Bekannt (deaktivieren um zu ignorieren)"
+
+#: src/nskgui.cpp:50
+msgid "Unimplemented"
+msgstr "Nicht implementiert"
+
+#: src/nskgui.cpp:59 src/nskgui.cpp:75
+msgid "XXX"
+msgstr "XXX"
+
+#: src/nskgui.cpp:67
+msgid "Unknown"
+msgstr "Unbekannt"
