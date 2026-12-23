@@ -59,6 +59,19 @@ NSKPreferencesDialogImpl::NSKPreferencesDialogImpl(NSK* nsk, wxWindow* parent,
         m_nsk->TotalNMEAErrors(), m_nsk->N2KTotal(), m_nsk->TotalN2KIgnored(),
         m_nsk->TotalN2KErrors(), m_nsk->SKTotal());
     m_stTotals->SetLabelText(output);
+
+    // The labels do not fit the default size on high density Android displays
+    const wxSize display = wxGetDisplaySize();
+    m_stDataRate->Wrap(display.x - 20);
+    m_stTotals->Wrap(display.x - 20);
+    // wxQt caches the size of the initial texts
+    m_stDataRate->InvalidateBestSize();
+    m_stTotals->InvalidateBestSize();
+    wxSize best = GetBestSize();
+    best.IncTo(GetSize());
+    best.DecTo(display);
+    SetSize(best);
+    Centre();
 }
 
 void NSKPreferencesDialogImpl::m_sdbSizerButtonsOnOKButtonClick(

@@ -39,6 +39,35 @@ To build an android armhf tarball
     $ cmake -DCMAKE_TOOLCHAIN_FILE=cmake/android-armhf-toolchain.cmake ..
     $ make
 
+The NDK is searched for in `/opt/android/ndk`, set `NDK_HOME` to use another
+one, for example one installed by Android Studio:
+
+    $ export NDK_HOME=~/Android/Sdk/ndk/<version>
+
+### Testing in an emulator
+
+No Android device is needed to check that OpenCPN is able to load the plugin.
+With the emulator and command line tools installed in Android Studio, and
+`NDK_HOME` set as for the build:
+
+    $ ci/android-emulator-test.sh <build directory>
+
+The script creates and starts a virtual device able to run ARM code (_nsk_arm64_
+or _nsk_armhf_, both visible in the Android Studio Device Manager), loads the
+plugin on top of the OpenCPN core library and prints the linker error if it
+fails.
+
+To run the plugin in OpenCPN, add the application package as the second
+argument. It can be copied from any device or emulator with the application
+installed from Google Play, which delivers a package for the architecture of that
+device only:
+
+    $ adb pull $(adb shell pm path org.opencpn.opencpn | cut -d: -f2) opencpn.apk
+    $ ci/android-emulator-test.sh <build directory> opencpn.apk
+
+Servers running on the host, for example a source of NMEA data, are reachable at
+the address 10.0.2.2 from the emulator.
+
 ## Building on windows (MSVC)
 
 On Windows, build is performed in the _build_ directory using a CMD shell:
