@@ -6,3 +6,6 @@ src/nskgui.cpp
 include/nskgui.h
 src/nskguiimpl.cpp
 include/nskguiimpl.h
+src/nskwebconfig.cpp
+include/nskwebconfig.h
+opencpn-libs/webconfig/webconfig.cpp

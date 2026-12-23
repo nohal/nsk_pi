@@ -58,9 +58,12 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 
 set(HDR_N
     ${CMAKE_SOURCE_DIR}/include/nsk.h ${CMAKE_SOURCE_DIR}/include/nskgui.h
-    ${CMAKE_SOURCE_DIR}/include/nskguiimpl.h)
-set(SRC_N ${CMAKE_SOURCE_DIR}/src/nsk.cpp ${CMAKE_SOURCE_DIR}/src/nskgui.cpp
-          ${CMAKE_SOURCE_DIR}/src/nskguiimpl.cpp)
+    ${CMAKE_SOURCE_DIR}/include/nskguiimpl.h
+    ${CMAKE_SOURCE_DIR}/include/nskwebconfig.h)
+set(SRC_N
+    ${CMAKE_SOURCE_DIR}/src/nsk.cpp ${CMAKE_SOURCE_DIR}/src/nskgui.cpp
+    ${CMAKE_SOURCE_DIR}/src/nskguiimpl.cpp
+    ${CMAKE_SOURCE_DIR}/src/nskwebconfig.cpp)
 
 set(SRC ${HDR_N} ${SRC_N} ${CMAKE_SOURCE_DIR}/include/nsk_pi.h
         ${CMAKE_SOURCE_DIR}/src/nsk_pi.cpp)
@@ -88,6 +91,10 @@ endmacro()
 macro(add_plugin_libraries)
   add_subdirectory(opencpn-libs/n2kparser)
   target_link_libraries(${PACKAGE_NAME} ocpn::N2KParser)
+  if(QT_ANDROID)
+    add_subdirectory(opencpn-libs/webconfig)
+    target_link_libraries(${PACKAGE_NAME} ocpn::webconfig)
+  endif()
   if(APPLE)
     add_subdirectory(opencpn-libs/marnav)
     # ponytail: marnav builds with -Werror and new clang deprecates `operator""

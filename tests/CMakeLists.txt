@@ -36,6 +36,7 @@ set(SOURCES_TESTS
     001-gll.cpp
     002-extended-sentences.cpp
     003-n2k.cpp
+    004-webconfig.cpp
     ${SRC_N})
 
 include_directories("${CMAKE_SOURCE_DIR}/include" ${wxWidgets_INCLUDE_DIR})

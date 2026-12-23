@@ -35,6 +35,7 @@
 
 #include "nsk_pi.h"
 #include "nskguiimpl.h"
+#include "nskwebconfig.h"
 #include <wx/filename.h>
 
 PLUGIN_BEGIN_NAMESPACE
@@ -102,6 +103,10 @@ int nsk_pi::Init()
 
 bool nsk_pi::DeInit()
 {
+#ifdef __ANDROID__
+    m_webconfig.Stop();
+    m_webconfig.DeletePendingEvents();
+#endif
     m_listeners.clear();
     Unbind(EVT_NSK_N2K, &nsk_pi::HandleN2K, this);
     Unbind(EVT_NSK_N0183, &nsk_pi::HandleN0183, this);
@@ -141,6 +146,16 @@ wxString nsk_pi::GetLongDescription()
 
 void nsk_pi::ShowPreferencesDialog(wxWindow* parent)
 {
+#ifdef __ANDROID__
+    if (m_webconfig.Open(
+            BuildWebConfigForm(m_nsk), "", [this](const std::string& values) {
+                if (ApplyWebConfig(m_nsk, values)) {
+                    SaveConfig();
+                }
+            })) {
+        return;
+    }
+#endif
     NSKPreferencesDialogImpl dlg(&m_nsk, parent);
     dlg.ShowModal();
 }
