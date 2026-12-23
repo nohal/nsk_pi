@@ -31,6 +31,9 @@
 #include "nsk.h"
 #include "ocpn_plugin.h"
 #include "pi_common.h"
+#ifdef __ANDROID__
+#include "webui.h"
+#endif
 
 #include <memory>
 #include <vector>
@@ -54,6 +57,10 @@ private:
     wxString m_config_file;
 
     NSK m_nsk;
+#ifdef __ANDROID__
+    /// Touch friendly configuration page
+    webui::Page m_webconfig;
+#endif
     std::vector<std::shared_ptr<ObservableListener>> m_listeners;
 
     /// Load the configuration from disk
